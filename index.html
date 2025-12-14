@@ -1,107 +1,260 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Easy Calculator</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    background: #f2f2f2;
-    display: flex;
-    justify-content: center;
-    padding-top: 40px;
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+        *
+        {
+            /*  background-image: url(https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630); */
+        }
+      .container {
+        width: 50%;
+        margin: auto;
+        background-color: rgba(103, 163, 13, 0.554);
+        text-align: center;
+        padding: 20px;
+        border: 3px solid rgb(224, 5, 5);
+        border-radius: 20px;
+      }
+      button {
+        width: 80%;
+        border-radius: 40px;
+        display: block;
+        margin: auto;
+      }
+      input{
+        text-align: right;
+      }
+     
+    </style>
+  </head>
+  <body>
+    <div class="container mt-4">
+      <h1>Calculator</h1>
+      <div class="row">
+        <div class="col col-lg-12">
+          <input type="text" class="form-control"  id="input" readonly />
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="Cube()">X<sup>3</sup></button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="Sqaure()" >X<sup>2</sup></button>
+        </div>
+
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="clearAllData()" >C</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="BackSpace()" >X</button>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary"  onclick="PercentageSol()">%</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="Sqrt()" >√</button>
+        </div>
+
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary">∛</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('/')" >/</button>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('7')" >7</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary"  onclick="setNum('8')" >8</button>
+        </div>
+
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('9')" >9</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('')" ></button>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('4')"  >4</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('5')"  >5</button>
+        </div>
+
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary"  onclick="setNum('6')" >6</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('-')"  >-</button>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('1')"  >1</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('2')" >2</button>
+        </div>
+
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('3')"  >3</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('+')"  >+</button>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="newSet('-')">-/+</button>
+        </div>
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary" onclick="setNum('0')" >0</button>
+        </div>
+
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary"onclick="setNum('.')"  >.</button>
+        </div>
+
+        <div class="col col-lg-3 col-sm-4 col-4 col-md-4">
+          <button class="btn btn-primary"  onclick="Equal()">=</button>
+        </div>
+      </div>
+    </div>
+   
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    
+    <!-- <script src="calculatorNew.js"></script>
+    -->
+
+    <script>
+        var inputData = document.getElementById("input");
+console.log(inputData);
+
+document.addEventListener("keydown", function (val) {
+  console.log(val);
+  val.preventDefault();
+
+  if (val.key == "Enter") {
+    Equal();
+  } else if (Number(val.key) >= 0 && Number(val.key <= 9)) {
+  //  10
+    setNum(val.key);
   }
+  else if(val.key=="+" || val.key=="-"|| val.key=="/" || val.key=="*"){
+    setNum(val.key)
 
-  .calculator {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    width: 230px;
-    box-shadow: 0 0 10px #aaa;
-    text-align: center;
   }
-
-  #display {
-    width: 100%;
-    height: 40px;
-    margin-bottom: 10px;
-    text-align: right;
-    font-size: 22px;
-    padding-right: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+  else if(val.key=="Backspace"){
+    BackSpace()
   }
+});
 
-  /* Universal button style */
-  .btn {
-    width: 50px;
-    height: 40px;
-    margin: 5px;
-    font-size: 18px;
-    cursor: pointer;
-    border: none;
-    border-radius: 5px;
-    background: #eee;
-    transition: background 0.2s;
+function setNum(numb) {
+  var lastValue = inputData.value.toString().slice(inputData.value.length - 1);
+
+
+  if (
+    lastValue == "+" ||
+    lastValue == "-" ||
+    lastValue == "*" ||
+    lastValue == "/"
+  ) {
+    if (numb == "+" || numb == "-" || numb == "*" || numb == "/") {
+      Toastify({
+        text: "Enter correct data ",
+        className: "info",
+        gravity: "bottom", // top or bottom
+        position: "center", // left, center or right
+        style: {
+          background: "linear-gradient(to right, red, red)",
+        },
+      }).showToast();
+    } else {
+      inputData.value += numb;
+    }
+  } else {
+    inputData.value += numb;
   }
+}
 
-  .btn:hover { background: #ddd; }
-  .btn:active { background: #ccc; }
+function Equal() {
+  inputData.value = eval(inputData.value);
 
-  /* CLEAR button */
-  .clear {
-    width: 215px;
-    background: #ff6666;
-    color: white;
+    // Fix floating-point error
+    result = parseFloat(result.toFixed(10));  
+
+    inputData.value = result;
+
+}
+
+function newSet() {
+  inputData.value = (`-${inputData.value}`);
+}
+
+function BackSpace() {
+  inputData.value = inputData.value
+    .toString()
+    .slice(0, inputData.value.length - 1);
+}
+function clearAllData() {
+  inputData.value = "";
+}
+function Sqaure() {
+  inputData.value = inputData.value * inputData.value;
+}
+function Cube() {
+  inputData.value = inputData.value * inputData.value * inputData.value;
+}
+function Sqrt() {
+  inputData.value = Math.sqrt(inputData.value);
+}
+
+function PercentageSol() {
+  // 2 of 30%o
+  var value = inputData.value+"%"
+  if (value.toString().includes("%")) {
+    var numb = parseFloat(value); //2+50%=>2+50,  50%=>50
+
+    var result = numb / 100;
+
+    inputData.value = result;
   }
-  .clear:hover { background: #ff4d4d; }
-</style>
-</head>
+  if (value.toString().includes("%") && value.toString().includes("+")) {
+    var numb = value.toString().split("+"); //  2+50%
+    // 2,50%
 
-<body>
+    var numb1 = Number(numb[0]); //"2"
+    var numb2 = numb[1]; //50%
 
-<div class="calculator">
-  <h2>Easy Calculator</h2>
+    var num3 = parseFloat(numb2) / 100; //=> 50%=>50/100
+    var numb4 = parseFloat(num3) * Number(numb1); //0.5 * 2=> 1
+    
 
-  <input type="text" id="display" disabled><br><br>
-
-  <!-- Buttons -->
-  <button class="btn" onclick="press('7')">7</button>
-  <button class="btn" onclick="press('8')">8</button>
-  <button class="btn" onclick="press('9')">9</button>
-  <button class="btn" onclick="press('/')">÷</button><br>
-
-  <button class="btn" onclick="press('4')">4</button>
-  <button class="btn" onclick="press('5')">5</button>
-  <button class="btn" onclick="press('6')">6</button>
-  <button class="btn" onclick="press('*')">×</button><br>
-
-  <button class="btn" onclick="press('1')">1</button>
-  <button class="btn" onclick="press('2')">2</button>
-  <button class="btn" onclick="press('3')">3</button>
-  <button class="btn" onclick="press('-')">−</button><br>
-
-  <button class="btn" onclick="press('0')">0</button>
-  <button class="btn" onclick="press('.')">.</button>
-  <button class="btn" onclick="calculate()">=</button>
-  <button class="btn" onclick="press('+')">+</button><br><br>
-
-  <button class="btn clear" onclick="clearScreen()">CLEAR</button>
-</div>
-
-<script>
-  let display = document.getElementById("display");
-
-  function press(x) { display.value += x; }
-
-  function calculate() {
-    try { display.value = eval(display.value); }
-    catch { display.value = "Error"; }
+    var result = numb4 + numb1; //1+2=>3
+    inputData.value = result;
   }
-
-  function clearScreen() { display.value = ""; }
-</script>
-
-</body>
+}
+    </script>
+  </body>
 </html>
+
+
